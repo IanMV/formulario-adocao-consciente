@@ -1,87 +1,59 @@
-# Site web para formulário de adoção consciente
+# Formulário de Adoção Consciente
 
-## Seção de entrada.
+Sistema web simples de um formulário com perguntas sobre avaliação responsável de animais de estimação. As repostas enviadas são processadas pelos modelos do gemini e retornam uma avaliação propositiva para o usuário.
 
-**Capa de fundo:** foto de um cachorro
+O repositório foi separado em cliente e servidor. O servidor serve os arquivos estáticos do cliente e gerencia as requisições.
 
-**Legenda:** Uma adoção responsável começa com uma escolha consciente.
-O amor por um animal é muito importante, mas cuidar dele exige tempo, dedicação, planejamento financeiro e responsabilidade. Esse site foi desenvolvido para ajudar pessoas a descobrirem se estão preparadas para adotar um animal, considerando suas condições financeiras, rotina, moradia e capacidade de oferecer os cuidados necessários.
-Nosso objetivo é conscientizar a população e contribuir para a redução do abandono animal, incentivando adoções mais responsáveis e lares mais seguros.
+O sistema está hospedado no Render. A cada 15 minutos de inatividade, ele hiberna.
 
-**Botão:** Inicie a avaliação.
+Teste e espere alguns segundos:
 
-O botão levaria o usuário até o formulário.
+~~~shell
+curl -X POST "https://adocao-consciente-r6rv.onrender.com/api/avaliacao" \
+      -H "Content-Type: application/json" \
+      -d '{
+        "respostas": {
+          "porte": "pequeno",
+          "orcamentoMensal": "entre_150_e_300",
+          "cuidadosVeterinarios": "sim",
+          "tempoDiario": "entre_2_e_4_horas",
+          "moradia": "parcialmente",
+          "concordanciaFamiliar": "sim",
+          "redeDeApoio": "talvez",
+          "compromissoVitalicio": "sim"
+        },
+        "aceiteTermos": true
+      }'
+~~~
 
-## Formulário
+> Todos os campos devem estar preenchidos e os termos de uso do Gemini devem ser aceitos.
 
-Formulário este que constaria as seguintes perguntas e suas respectivas respostas:
+## Execução
 
-**1. Qual porte de animal você pretende adotar?**
+Instale as dependências:
 
-> Pequeno
+~~~shell
+npm run install
+~~~
 
-> Médio
+Faça o build do cliente e do servidor:
 
-> Grande
+~~~shell
+npm run build
+~~~
 
-**2. Quanto você consegue disponibilizar mensalmente para os cuidados do animal?**
+Crie um env para as variáveis de ambiente:
 
-> Menos de R$ 150
+~~~shell
+cp .env.example .env
+~~~
 
-> Entre R$ 150 e R$ 300
+Preencha as váriaveis de ambiente:
 
-> Entre R$ 300 e R$ 500
+1. Acesse o [Google AI Studio](https://aistudio.google.com/) com a sua conta Google; Entre em [Get API Key](https://aistudio.google.com/api-keys); Crie uma uma chave de API e cole a sequência de caracteres na variável de ambiente.
 
-> Mais de R$ 500
+2. Acesse a [documentação de modelos do Google AI Studio](https://aistudio.google.com/docs/models) e escolha dentre os modelos listados. Recomendo o [gemini-3.8-flash](https://aistudio.google.com/docs/models/gemini-3.8-flash#gemini-38-flash).
 
-**3. Você teria condições de pagar consultas, vacinas e possíveis emergências veterinárias?**
+3. Defina a porta de execução do backend. Ele servirá os arquivos estáticos e gerenciar as requisições.
 
->Sim
-
->Talvez, dependendo do valor
-
-> Não no momento
-
-**4. Quanto tempo por dia você teria disponível para cuidar do animal?**
-
->Mais de 4 horas
-
->Entre 2 e 4 horas
-
->Menos de 2 horas
-
-**5. Sua residência possui espaço e segurança adequados para o animal?**
-
->Sim
-
->Parcialmente
-
->Não
-
-**6. Todas as pessoas que moram com você concordam com a adoção?**
-
->Sim
-
->Ainda precisamos conversar
-
->Não
-
-**7. Você possui alguém de confiança para cuidar do animal quando precisar viajar ou se ausentar?**
-
->Sim
-
->Talvez
-
->Não
-
-**8. Você está preparado para assumir a responsabilidade pelo animal durante toda a vida dele?**
-
->Sim
-
->Ainda tenho algumas dúvidas
-
->Não tenho certeza
-
-## Submissão
-
-A reposta deve ser recolhida e analisada por uma inteligência artificial. A IA avaliará as respostas e descorrerá dicas sugestões e se é uma boa ideía proceder com a adoção.
+4. Defina modo de desenvolvimento.

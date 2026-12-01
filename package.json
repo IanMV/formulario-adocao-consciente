@@ -1,9 +1,9 @@
 {
-  "name": "formulario-consciente",
+  "name": "formulario-adocao-consciente",
   "version": "1.0.0",
-  "description": "",
-  "license": "ISC",
-  "author": "",
+  "description": "Sistema web simples de um formulário com perguntas sobre avaliação responsável de animais de estimação. ",
+  "license": "MIT",
+  "author": "Ian Matheus Veiga",
   "type": "module",
   "private": true,
   "engines": {
