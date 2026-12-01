@@ -50,10 +50,10 @@ cp .env.example .env
 
 Preencha as váriaveis de ambiente:
 
-1. Acesse o [Google AI Studio](https://aistudio.google.com/) com a sua conta Google; Entre em [Get API Key](https://aistudio.google.com/api-keys); Crie uma uma chave de API e cole a sequência de caracteres na variável de ambiente.
+1. Acesse o [Google AI Studio](https://aistudio.google.com/) com a sua conta Google; Entre em [Get API Key](https://aistudio.google.com/api-keys); Crie uma uma chave de API e cole a sequência de caracteres na variável de ambiente `GEMINI_API_KEY`.
 
-2. Acesse a [documentação de modelos do Google AI Studio](https://aistudio.google.com/docs/models) e escolha dentre os modelos listados. Recomendo o [gemini-3.8-flash](https://aistudio.google.com/docs/models/gemini-3.8-flash#gemini-38-flash).
+2. Acesse a [documentação de modelos do Google AI Studio](https://aistudio.google.com/docs/models) e escolha dentre os modelos listados e atribua o nome à `GEMINI_MODEL`. Recomendo o [gemini-3.8-flash](https://aistudio.google.com/docs/models/gemini-3.8-flash#gemini-38-flash).
 
-3. Defina a porta de execução do backend. Ele servirá os arquivos estáticos e gerenciar as requisições.
+3. Defina a porta de execução do backend em `PORT`. Ele servirá os arquivos estáticos e gerenciar as requisições.
 
-4. Defina modo de desenvolvimento.
+4. Defina modo de desenvolvimento em `NODE_ENV`.
